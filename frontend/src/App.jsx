@@ -116,7 +116,7 @@ function HomePage() {
                   Anas Dharar
                 </h1>
                 <div className='text-[var(--subtext-color)] text-sm mt-1.5 flex items-center gap-1.5'>
-                  <span>19, he/him |</span>
+                  <span>20, he/him |</span>
                   <TypingEffect text={heroRoles} />
                 </div>
               </div>

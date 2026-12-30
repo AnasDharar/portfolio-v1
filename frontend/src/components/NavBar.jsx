@@ -1,82 +1,71 @@
-import React, { useState } from 'react'
-import { Sun, Moon } from 'lucide-react'
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
-export const NavBar = ({setIsDark, isDark}) => {
+export const NavBar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen((prev) => !prev);
   };
 
   return (
     <>
-      <div className='sticky top-4 left-0 flex backdrop-blur-sm bg-[var(--bg-main)]/30 justify-between items-center p-4 w-full rounded-full border border-[var(--border-color)] text-[var(--subtext-color)] font-gabarito z-50'>
-        <div className='ml-2 font-gabarito text-[var(--text-main)] text-2xl font-bold'>
+      <nav className='sticky top-4 flex backdrop-blur-sm bg-[var(--bg-main)]/75 justify-between items-center px-5 py-3 w-full rounded-full border border-[var(--border-color)] text-[var(--subtext-color)] font-gabarito z-50'>
+        <Link to='/' className='font-gabarito text-[var(--text-main)] text-2xl font-bold'>
           Anas.
-        </div>
-        
-        {/* Desktop Navigation */}
+        </Link>
+
         <div className='flex items-center gap-6'>
+          {/* Desktop Navigation */}
+          <div className='hidden md:flex gap-5 text-base'>
+            <Link to='/#exp' className='hover:text-[var(--text-main)] transition-colors duration-200'>work</Link>
+            <Link to='/#projects' className='hover:text-[var(--text-main)] transition-colors duration-200'>projects</Link>
+            <Link to='/#connect' className='hover:text-[var(--text-main)] transition-colors duration-200'>connect</Link>
+          </div>
 
-          
-        <div className='hidden md:flex gap-4 text-lg mr-4'>
-          <a href='#exp' className='hover:text-[var(--text-main)] cursor-pointer'>work</a>
-          <a href='#projects' className='hover:text-[var(--text-main)] cursor-pointer'>projects</a>
-        </div>
-
-        {/* Hamburger Menu Button */}
-        <button 
-          className='md:hidden flex flex-col gap-1 w-6 h-6 justify-center items-center z-20'
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-        >
-          <span 
-            className={`block w-6 h-0.5 bg-[var(--subtext-color)] transition-all duration-300 ${
-              isMenuOpen ? 'rotate-45 translate-y-1.5' : ''
-            }`}
-          ></span>
-          <span 
-            className={`block w-6 h-0.5 bg-[var(--subtext-color)] transition-all duration-300 ${
-              isMenuOpen ? 'opacity-0' : ''
-            }`}
-          ></span>
-          <span 
-            className={`block w-6 h-0.5 bg-[var(--subtext-color)] transition-all duration-300 ${
-              isMenuOpen ? '-rotate-45 -translate-y-1.5' : ''
-            }`}
-          ></span>
-        </button>
-      
-      <button
-          onClick={() => setIsDark(!isDark)}
-          className="cursor-pointer hover:bg-neutral-200 rounded-full p-1 hover:text-neutral-800 transition-colors duration-200"
-          aria-label="Toggle theme"
+          {/* Hamburger Menu Button */}
+          <button
+            type='button'
+            className='md:hidden flex flex-col gap-1 w-6 h-6 justify-center items-center cursor-pointer'
+            onClick={toggleMenu}
+            aria-label='Toggle menu'
+            aria-expanded={isMenuOpen}
           >
-          {isDark ? <Sun size={24} /> : <Moon size={24} />}
-        </button>
-      </div>
-
-      </div>
+            <span
+              className={`block w-5 h-0.5 bg-[var(--text-main)] transition-all duration-300 ${
+                isMenuOpen ? 'rotate-45 translate-y-1.5' : ''
+              }`}
+            ></span>
+            <span
+              className={`block w-5 h-0.5 bg-[var(--text-main)] transition-all duration-300 ${
+                isMenuOpen ? 'opacity-0' : ''
+              }`}
+            ></span>
+            <span
+              className={`block w-5 h-0.5 bg-[var(--text-main)] transition-all duration-300 ${
+                isMenuOpen ? '-rotate-45 -translate-y-1.5' : ''
+              }`}
+            ></span>
+          </button>
+        </div>
+      </nav>
 
       {/* Mobile Menu */}
-      <div 
-        className={`md:hidden fixed top-20 right-4 backdrop-blur-sm bg-[var(--bg-main)]/90 border border-[var(--border-color)] rounded-2xl overflow-hidden transition-all duration-300 z-10 ${
-          isMenuOpen ? 'max-h-60 opacity-100' : 'max-h-0 opacity-0'
+      <div
+        className={`md:hidden fixed top-20 right-4 backdrop-blur-md bg-[var(--bg-main)]/95 border border-[var(--border-color)] rounded-2xl shadow-sm overflow-hidden transition-all duration-200 z-40 ${
+          isMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
         }`}
       >
-        <div className='flex flex-col p-6 gap-4 text-lg text-[var(--subtext-color)] font-gabarito'>
-          <a href='#exp'
-            className='hover:text-[var(--text-color)] cursor-pointer' 
-            onClick={toggleMenu}
-          >
+        <div className='flex flex-col p-5 pr-8 gap-3 text-base text-[var(--subtext-color)] font-gabarito'>
+          <Link to='/#exp' className='hover:text-[var(--text-main)] transition-colors' onClick={toggleMenu}>
             work
-          </a>
-          <a href='#projects' 
-            className='hover:text-[var(--text-color)] cursor-pointer' 
-            onClick={toggleMenu}
-          >
+          </Link>
+          <Link to='/#projects' className='hover:text-[var(--text-main)] transition-colors' onClick={toggleMenu}>
             projects
-          </a>
+          </Link>
+          <Link to='/#connect' className='hover:text-[var(--text-main)] transition-colors' onClick={toggleMenu}>
+            connect
+          </Link>
         </div>
       </div>
     </>

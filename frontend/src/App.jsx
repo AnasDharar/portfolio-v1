@@ -1,202 +1,274 @@
-import './App.css'
+import { useEffect } from 'react'
+import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 import { NavBar } from './components/NavBar'
-import { Marquee } from './components/Marquee'
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import { Analytics } from "@vercel/analytics/react"
 import { TypingEffect } from './components/TypingEffect'
-import { useState } from 'react'
-import { SkillBlocks, Box } from './components/SkillBlocks'
+import { SkillBlocks } from './components/SkillBlocks'
 import { Experience } from './components/Experience'
 import { Education } from './components/Education'
 import { SocialBox } from './components/SocialBox'
 import { Footer } from './components/Footer'
 import { Projects } from './components/Projects'
-import { useRef } from 'react'
+import { Hackathons } from './components/Hackathons'
 import { GitHubCalendar } from 'react-github-calendar'
-import { useEffect } from 'react'
-let experience = [{
-    'position': "Assistant Secretary",
-    'organization': "Microsoft Learn Students' Club, WCE Sangli",
-    'duration': "August '25 - Present",
-    'details': [
-        "Led a 2-day workshop on Microsoft Azure fundamentals for 250+ students",
-        "Delivered technical sessions covering Azure core services and cloud fundamentals",
-        "Managed event planning and execution with the MLSC core team"
+import { CompetitiveProgramming } from './components/CompetitiveProgramming'
+import { ProjectDetail } from './pages/ProjectDetail'
+import { ProjectsPage } from './pages/ProjectsPage'
+import { projects } from './data/projects'
+
+const heroRoles = ["Competitive Programmer", "Freelancer", "Web Developer", "Tech Enthusiast"];
+
+const experience = [
+  {
+    position: "Lead",
+    organization: "Microsoft Learn Students' Club, WCE Sangli",
+    duration: "August '25 - Present",
+    image: "mlsc.png",
+    roles: [
+      {
+        position: "Lead",
+        duration: "2026 - Present",
+        details: [
+          "Leading the club's overall vision, strategy, and operations as President alongside the core team.",
+          "Overseeing technical workshops, events, and flagship initiatives including Walchand Imagine Cup.",
+          "Coordinating teams across domains, managing club collaborations, and mentoring junior members."
+        ]
+      },
+      {
+        position: "Assistant Secretary",
+        duration: "August '25 - 2026",
+        details: [
+          "Led a 2-day workshop on Microsoft Azure fundamentals for 250+ students.",
+          "Delivered technical sessions covering Azure core services and cloud fundamentals.",
+          "Managed event planning and execution with the MLSC core team."
+        ]
+      }
+    ]
+  },
+  {
+    position: "ML Research Intern",
+    organization: "Veermata Jijabai Technological Institute (VJTI), Mumbai",
+    duration: "May '25 - July '25",
+    details: [
+      "Designed and trained a deep learning pipeline (U-Net + postprocessing) to extract editable agricultural field boundaries from drone imagery.",
+      "Designed outputs specifically for human-in-the-loop correction, ensuring predicted boundaries could be manually edited by end users to fix model errors and improve trust in ML outputs."
     ],
-    'image': "mlsc"
+    image: "vjti.jpg"
+  }
+];
+
+const education = [
+  {
+    degree: "B.Tech in Information Technology",
+    college: "Walchand College of Engineering, Sangli",
+    duration: "2024 - 2028",
+  },
+  {
+    degree: "Class 12th - Science Stream",
+    college: "Rahul International School, Boisar",
+    duration: "2023 - 2024",
+  }
+];
+
+const heroSocials = [
+  { name: "GitHub", href: "https://github.com/AnasDharar", icon: "/icons/github.png" },
+  { name: "LinkedIn", href: "https://linkedin.com/in/AnasDharar", icon: "/icons/linkedin.png" },
+  { name: "X", href: "https://twitter.com/anasdharar", icon: "/icons/twitter.png" },
+  { name: "Resume", href: "https://drive.google.com/file/d/1Kr-DOzKvOIAC8DiwvvksSf9lcSxMrLOO/view?usp=sharing", icon: "/icons/resume.png" },
+];
+
+function ScrollManager() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
+
+  return null;
 }
-,{
-    'position': "ML Research Intern",
-    'organization': "Veermata Jijabai College of Engineering (VJTI) , Mumbai",
-    'duration': "May '25 - July '25",
-    'details': [
-        "Designed and trained a deep learning pipeline (U-Net + postprocessing) to extract editable agricultural field boundaries from drone imagery.",
-        "Designed outputs specifically for human-in-the-loop correction, ensuring predicted boundaries could be manually edited by end users to fix model errors and improve trust in ML outputs."
-    ],
-    'image': "vjti"
-}]
-let education = [{
-    'degree': "B.Tech in Information Technology",
-    'college': "Walchand College of Engineering, Sangli",
-    'duration': "2024 - 2028",
-    // 'image': "wce" 
-},
-{
-  'degree': "Class 12th - Science Stream",
-  'college': "Rahul International School, Boisar",
-  'duration': "2023 - 2024",
-}]
-function App() {
-  let text = ["Competitive Programmer", "Freelancer", "Web Developer", "Tech Enthusiast"];
-  const [skillsState, setSkillsState] = useState("blocks"); // "marquee" or "blocks"
-  
-  
-  const [isDark, setIsDark] = useState(false);
-  useEffect(()=> {
-    if(isDark) {
-      document.documentElement.classList.add('dark');
-    }
-    else {
-      document.documentElement.classList.remove('dark');
-    }
-    
-  }, [isDark]);
+
+function HomePage() {
   return (
-    <div className='flex flex-col justify-center items-center md:p-8 p-2'>
+    <>
+      <main className='flex-1 flex flex-col items-center md:px-8 md:pt-8 px-4 pt-4'>
+        <NavBar />
+
+        {/* Hero Section */}
+        <section className='flex flex-col w-full md:w-5/6 mt-12 text-[var(--text-main)] font-gabarito'>
+          <div className='flex flex-col sm:flex-row sm:items-center gap-4'>
+            <img
+              src='/newpfp.jpeg'
+              alt='Anas Dharar'
+              className='w-20 h-20 object-cover rounded-full border border-[var(--border-color)] shrink-0'
+            />
+            <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 w-full'>
+              <div>
+                <h1 className='md:text-5xl text-3xl text-[var(--text-main)] font-bold font-instrument-serif border-b-2 border-dashed border-purple-400 w-fit'>
+                  Anas Dharar
+                </h1>
+                <div className='text-[var(--subtext-color)] text-sm mt-1.5 flex items-center gap-1.5'>
+                  <span>19, he/him |</span>
+                  <TypingEffect text={heroRoles} />
+                </div>
+              </div>
+
+              <div className='flex items-center gap-2'>
+                {heroSocials.map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    aria-label={social.name}
+                    className='p-2 rounded-full hover:bg-[var(--hover-bg)] hover:scale-110 transition-all duration-200'
+                  >
+                    <img src={social.icon} alt={social.name} className='w-5 h-5 object-contain' />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <ul className='list-none mt-6 gap-2.5 flex flex-col text-sm sm:text-base text-[var(--text-color)] leading-relaxed'>
+            <li>
+              Hi! I am <span className='font-instrument-serif italic text-lg text-[var(--head-color)]'>Anas Dharar</span>, a{' '}
+              <span className='font-mono bg-yellow-200/80 text-neutral-900 px-1.5 py-0.5 rounded-md font-semibold'>web developer</span>{' '}
+              &amp;&amp;{' '}
+              <span className='font-mono bg-green-200/80 text-neutral-900 px-1.5 py-0.5 rounded-md font-semibold'>competitive programmer</span>.
+              I ship <span className='border-b border-purple-400 font-serif'>full-stack products and freelance web apps</span> with clean, practical UI.
+            </li>
+            <li>
+              <span className='border-b border-purple-400'>4× hackathon winner, Lead at WCE MLSC, and former ML Research Intern at VJTI</span>—I learn by <span className='font-mono'>building</span> and iterating until it works.
+            </li>
+            <li>
+              Besides coding, I enjoy <span className='font-serif italic border-b border-[var(--border-color)]'>listening to music, teaching and playing chess</span>.
+            </li>
+          </ul>
+        </section>
+
+        {/* Experience Section */}
+        <section id='exp' className='relative flex flex-col justify-center items-center pt-16 w-full md:w-5/6'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-6 border-b-2 border-dashed border-purple-400'>
+            Experience
+          </h2>
+          <div className='w-full space-y-4'>
+            {experience.map((exp) => (
+              <Experience key={exp.position} prop={exp} />
+            ))}
+          </div>
+        </section>
+
+        {/* Projects Section */}
+        <section id='projects' className='relative flex flex-col justify-center items-center pt-20 w-full'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-8 border-b-2 border-dashed border-purple-400'>
+            Projects
+          </h2>
+          <Projects limit={4} />
+          <Link
+            to='/projects'
+            className='mt-8 inline-flex items-center gap-2 border border-[var(--border-color)] hover:border-[var(--subtext-color)] hover:bg-[var(--hover-bg)] px-4 py-2 rounded-md text-sm font-gabarito text-[var(--head-color)] transition-colors duration-200 group'
+          >
+            <span>View all {projects.length} projects</span>
+            <ArrowRight size={15} className='group-hover:translate-x-0.5 transition-transform duration-200' />
+          </Link>
+        </section>
+
+        {/* Hackathons Section */}
+        <section id='hackathons' className='relative flex flex-col justify-center items-center pt-20 w-full'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-2 border-b-2 border-dashed border-purple-400'>
+            Hackathons
+          </h2>
+          <p className='text-[var(--subtext-color)] text-sm mb-8 text-center'>
+            4 wins — from solo 4-hour sprints to national finals.
+          </p>
+          <Hackathons />
+        </section>
+
+        {/* Competitive Programming Section */}
+        <section id='cp' className='pt-20 flex flex-col justify-center items-center w-full'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-6 border-b-2 border-dashed border-purple-400'>
+            Competitive Programming
+          </h2>
+          <CompetitiveProgramming />
+        </section>
+
+        {/* Tech Stack Section */}
+        <section className='relative flex flex-col justify-center items-center pt-20 w-full md:w-5/6'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl border-b-2 border-dashed border-purple-400'>
+            Tech Stack I use
+          </h2>
+          <SkillBlocks />
+        </section>
+
+        {/* GitHub Section */}
+        <section className='pt-20 flex flex-col justify-center items-center w-full'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-6 border-b-2 border-dashed border-purple-400'>
+            Github
+          </h2>
+          <div className='w-full flex justify-center overflow-x-auto pb-2'>
+            <GitHubCalendar username='AnasDharar' blockSize={10} colorScheme='light' />
+          </div>
+        </section>
+
+        {/* Education Section */}
+        <section className='relative flex flex-col justify-center items-center pt-20 w-full md:w-5/6'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-6 border-b-2 border-dashed border-purple-400'>
+            Education
+          </h2>
+          <div className='w-full space-y-4'>
+            {education.map((edu) => (
+              <Education key={edu.college} prop={edu} />
+            ))}
+          </div>
+        </section>
+
+        {/* Let's Connect Section */}
+        <section id='connect' className='relative flex flex-col justify-center items-center pt-20 w-full md:w-5/6'>
+          <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-2 border-b-2 border-dashed border-purple-400'>
+            Let&apos;s Connect
+          </h2>
+          <p className='text-[var(--subtext-color)] text-sm mb-6 text-center'>
+            Feel free to reach out for collaborations or just a friendly chat.
+          </p>
+          <div className='flex flex-wrap justify-center gap-3'>
+            <SocialBox name='GitHub' image='github.png' link='https://github.com/AnasDharar' />
+            <SocialBox name='LinkedIn' image='linkedin.png' link='https://linkedin.com/in/AnasDharar' />
+            <SocialBox name='X' image='twitter.png' link='https://twitter.com/anasdharar' />
+            <SocialBox name='Resume' image='resume.png' link='https://drive.google.com/file/d/1Kr-DOzKvOIAC8DiwvvksSf9lcSxMrLOO/view?usp=sharing' />
+            <SocialBox name='LeetCode' image='leetcode.png' link='https://leetcode.com/u/anasdharar/' />
+            <SocialBox name='CodeForces' image='codeforces.webp' link='https://codeforces.com/profile/anasdharar' />
+            <SocialBox name='CodeChef' image='codechef.webp' link='https://www.codechef.com/users/anasdharar' />
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
       <Analytics />
       <SpeedInsights />
-      
-      <NavBar setIsDark={setIsDark} isDark={isDark} />
-
-      {/* <div className='relative bg-white -z-1 w-full h-auto'>
-        <div className='absolute top-0 right-0 h-full w-[30px] md:w-[60px] bg-linear-to-l from-[#121212] to-transparent'></div>
-        <div className='absolute top-0 left-0 h-full w-[30px] md:w-[60px] bg-linear-to-r from-[#121212] to-transparent'></div>
-        <div className='absolute bottom-0 left-0 w-full h-[30px] md:h-[60px] bg-linear-to-t from-[#121212] to-transparent'></div>
-        <div className='absolute top-0 right-0 w-full h-[30px] md:h-[60px] bg-linear-to-b from-[#121212] to-transparent'></div>
-        <img src="icons/Berserk.jpg" alt="Berserk Banner" className='w-full h-auto' />
-      </div> */}
-
-      <div className='flex flex-col md:ml-4 md:mr-4 mt-10 text-[var(--text-main)] font-gabarito duration-100'>
-        <div className='md:flex items-center'>
-        <img src="/newpfp.jpeg" alt="Logo" className='w-20 md:w-20 h-20 m-2 object-cover rounded-full' />
-        <div className='grid grid-cols-1 md:grid-cols-2 ml-4 space-x-2'>
-          <div className='md:text-5xl text-3xl text-[var(--text-main)] font-bold font-instrument-serif'>
-            <div className='border-b-2 border-dashed border-purple-400 w-fit'>
-              Anas Dharar
-            </div>
-              <div className='text-[var(--subtext-color)] text-sm md:text-md flex space-x-2'><div>19, he/him | </div><TypingEffect text={text} /></div>
-          </div>
-          <div className='flex md:justify-end md:gap-4 gap-2 md:mr-8'>
-            <a href='https://github.com/AnasDharar' className='w-6 h-auto hover:scale-120 duration-200 my-2 bg-[var(--border-color)] md:bg-transparent rounded-full'><img src="icons/github.png" alt="" className='invert-[var(--invert-value)] object-cover' /></a>
-            <a href='https://linkedin.com/in/AnasDharar' className='w-6 h-auto hover:scale-120 duration-200 my-2 bg-[var(--border-color)] md:bg-transparent rounded-full'><img src="icons/linkedin.png" alt="" className='invert-[var(--invert-value)] object-cover' /></a>
-            <a href='https://twitter.com/anasdharar' className='w-6 h-auto hover:scale-120 duration-200 my-2 bg-[var(--border-color)] md:bg-transparent rounded-full'><img src="icons/twitter.png" alt="" className='invert-[var(--invert-value)] object-cover' /></a>
-            <a href='https://drive.google.com/file/d/1Kr-DOzKvOIAC8DiwvvksSf9lcSxMrLOO/view?usp=sharing' className='w-6 h-auto hover:scale-120 duration-200 my-2 bg-[var(--border-color)] md:bg-transparent rounded-full'><img src="icons/resume.png" alt="" className='invert-[var(--invert-value)] object-cover' /></a>
-          </div>
-        </div>
-        </div>
-
-        <div className='flex flex-col justify-center items-center'>
-          <div className='m-4 mt-4 text-md text-[var(--text-color)]'>
-            {/* I build practical software with a focus on <p className='inline bg-amber-300 text-neutral-800 p-1 rounded-md'> efficiency, clarity, and speed.</p>
-            &nbsp; Comfortable across frontend and backend, I care more about systems that work than buzzwords. */}
-            <ul className='list-none gap-2 flex flex-col text-sm sm:text-base text-[var(--text-color)]'>
-              <li>
-                Hi! I am <span className='font-instrument-serif italic text-lg'> Anas Dharar </span>, a <span className='font-mono bg-yellow-400 p-1 rounded-md font-bold dark:text-black'> web developer</span> && <span className='font-mono bg-green-400 p-1 rounded-md font-bold dark:text-black'> competitive programmer</span>.
-                I love building <span className='border-b border-purple-300 font-serif'> efficient and good looking web applications</span> that solve real-world problems. </li>
-              {/* <br /> */}
-
-              {/* <li>I’m an IT student who spends time both on <span className='font-bold font-white border-b border-green-400'> problem-solving fundamentals</span> and on <span className='font-bold font-white border-b border-yellow-400'> building software end-to-end.</span></li> */}
-              {/* <br /> */}
-              <li>I learn stuff by <span className='font-mono'> building</span>. <span className='border-b border-purple-300'>I break down problems, solve them one by one, and iterate until it works just as I want it to be.</span></li>
-              <li>Besides coding, I enjoy <span className='font-serif italic border-b'> listening to music, teaching and playing chess </span></li>
-            </ul>
-
-
-          </div>
-
-        </div>
-
-      </div>
-      <div className='relative flex flex-col justify-center items-center mt-8 w-full md:w-3/4'>
-        <div className='text-[var(--head-color)] font-instrument-serif text-3xl border-b-2 border-dashed border-purple-400'>
-          Tech Stack I use
-        </div>
-        {/* the toggle button (doesnt look good imo, so commented for now) */}
-        {/* <div className='relative grid grid-cols-2 border border-neutral-600 rounded-lg mt-4'>
-          <div className={`absolute left-0 h-full w-1/2 bg-white transition-transform duration-300 ease-in-out ${skillsState==="marquee" ? "translate-x-0 rounded-l-lg rounded-r-0" : "translate-x-full rounded-r-lg rounded-l-0"}`}></div>
-          <div className={`m-2 text-center z-10 cursor-pointer duration-300 ease-in-out ${skillsState==="marquee" ? "text-black" : ""}`} onClick={() => {setSkillsState("marquee")}}>Marquee</div>
-          <div className={`m-2 text-center z-10 cursor-pointer duration-300 ease-in-out ${skillsState==="blocks" ? "text-black" : ""}`} onClick={() => {setSkillsState("blocks")}}>Blocks</div>
-        </div> */}
-        {skillsState === "marquee" && (
-          <Marquee />
-        )}
-        {skillsState === "blocks" && (
-          <SkillBlocks />
-        )}
-      </div>
-
-      {/* Experience Section */}
-      <section id='exp' className='relative flex flex-col justify-center items-center pt-20 md:px-8 w-full md:w-3/4'>
-        <div className='text-[var(--head-color)] font-instrument-serif text-3xl mb-2 border-b-2 border-dashed border-purple-400'>
-          Experience
-        </div>
-        <div className='w-full space-y-6'>
-
-          {experience.map((exp, index) => (
-            <Experience key={index} prop={exp} />
-          ))}
-
-
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id='projects' className='relative flex flex-col justify-center items-center pt-20'>
-        <div className='text-[var(--head-color)] font-instrument-serif text-3xl mb-8 border-b-2 border-dashed border-purple-400'>
-          Projects
-        </div>
-          <Projects />
-      </section>
-
-      {/* Education Section */}
-      <div className='relative flex flex-col justify-center items-center md:mx-8 w-full md:w-3/4 my-6'>
-        <div className='text-[var(--head-color)] font-instrument-serif text-3xl mb-4 border-b-2 border-dashed border-purple-400'>
-          Education
-        </div>
-        <div className='w-full space-y-6'>
-          {education.map((edu, index) => (
-            <Education key={index} prop={edu}/>
-          ))}
-        </div>
-      </div>
-      <div className='m-8 flex flex-col justify-center items-center overflow-x-auto w-full p-4 md:w-auto'>
-        <div className='text-[var(--head-color)] font-instrument-serif text-3xl mb-2 border-b-2 border-dashed border-purple-400'>
-          Github
-        </div>
-      <GitHubCalendar username="AnasDharar" blockSize={8} colorScheme={isDark ? "dark" : "light"}/>
-      </div>
-      {/* Let's Connect Section */}
-      <div id='connect' className='relative flex flex-col justify-center items-center md:mx-8 w-full md:w-3/4'>
-        <div className='text-[var(--head-color)] font-instrument-serif text-3xl mb-2 border-b-2 border-dashed border-purple-400'>
-          Let's Connect
-        </div>
-        <p className='text-[var(--subtext-color)] text-sm mb-6 text-center'>
-          Feel free to reach out for collaborations or just a friendly chat.
-        </p>
-        <div className='flex flex-wrap justify-center gap-4'>
-            <SocialBox name="GitHub" image="github.png" invert={true} link="https://github.com/AnasDharar" />
-            <SocialBox name="LinkedIn" image="linkedin.png" invert={true} link="https://linkedin.com/in/AnasDharar" />
-            <SocialBox name="X" image="twitter.png" invert={true} link="https://twitter.com/anasdharar" />
-            <SocialBox name="Resume" image="resume.png" invert={true} link="https://drive.google.com/file/d/1Kr-DOzKvOIAC8DiwvvksSf9lcSxMrLOO/view?usp=sharing" />
-            <SocialBox name="LeetCode" image="leetcode.png" invert={false} link="https://leetcode.com/u/salaarsenpai" />
-            <SocialBox name="CodeForces" image="codeforces.webp" invert={false} link="https://codeforces.com/profile/anasdharar" />
-            <SocialBox name="CodeChef" image="codechef.webp" invert={true} link="https://www.codechef.com/users/anasdharar" />
-
-        </div>
-      </div>
-
-      <Footer/>
-    </div>
+      <ScrollManager />
+      <Routes>
+        <Route path='/' element={<HomePage />} />
+        <Route path='/projects' element={<ProjectsPage />} />
+        <Route path='/projects/:slug' element={<ProjectDetail />} />
+        <Route path='*' element={<HomePage />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

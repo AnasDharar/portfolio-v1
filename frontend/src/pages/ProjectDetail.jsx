@@ -120,7 +120,7 @@ export const ProjectDetail = () => {
             </div>
             <div>
               <div className='text-xs uppercase tracking-wide text-[var(--subtext-color)] mb-0.5'>Category</div>
-              <div className='text-sm text-[var(--head-color)] font-medium'>{project.category}</div>
+              <div className='text-sm text-[var(--head-color)] font-medium'>{project.categories.join(' · ')}</div>
             </div>
             <div>
               <div className='text-xs uppercase tracking-wide text-[var(--subtext-color)] mb-0.5'>Context</div>

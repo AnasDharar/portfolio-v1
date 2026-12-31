@@ -6,7 +6,7 @@ import { Footer } from '../components/Footer'
 import { Projects } from '../components/Projects'
 import { projects } from '../data/projects'
 
-const categories = ['All', ...new Set(projects.map((project) => project.category))];
+const categories = ['All', 'Hackathon', 'AI', 'Backend', 'Frontend'];
 
 export const ProjectsPage = () => {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -22,7 +22,7 @@ export const ProjectsPage = () => {
   const filteredProjects =
     activeCategory === 'All'
       ? projects
-      : projects.filter((project) => project.category === activeCategory);
+      : projects.filter((project) => project.categories.includes(activeCategory));
 
   return (
     <>

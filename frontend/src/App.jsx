@@ -4,11 +4,10 @@ import { ArrowRight } from 'lucide-react'
 import { NavBar } from './components/NavBar'
 import { SpeedInsights } from "@vercel/speed-insights/react"
 import { Analytics } from "@vercel/analytics/react"
-import { TypingEffect } from './components/TypingEffect'
 import { SkillBlocks } from './components/SkillBlocks'
 import { Experience } from './components/Experience'
 import { Education } from './components/Education'
-import { SocialBox } from './components/SocialBox'
+import { EmailCopy, SocialBox } from './components/SocialBox'
 import { Footer } from './components/Footer'
 import { Projects } from './components/Projects'
 import { Hackathons } from './components/Hackathons'
@@ -17,8 +16,6 @@ import { CompetitiveProgramming } from './components/CompetitiveProgramming'
 import { ProjectDetail } from './pages/ProjectDetail'
 import { ProjectsPage } from './pages/ProjectsPage'
 import { projects } from './data/projects'
-
-const heroRoles = ["Competitive Programmer", "Freelancer", "Web Developer", "Tech Enthusiast"];
 
 const experience = [
   {
@@ -115,10 +112,9 @@ function HomePage() {
                 <h1 className='md:text-5xl text-3xl text-[var(--text-main)] font-bold font-instrument-serif border-b-2 border-dashed border-purple-400 w-fit'>
                   Anas Dharar
                 </h1>
-                <div className='text-[var(--subtext-color)] text-sm mt-1.5 flex items-center gap-1.5'>
-                  <span>20, he/him |</span>
-                  <TypingEffect text={heroRoles} />
-                </div>
+                <p className='text-[var(--subtext-color)] text-xs sm:text-sm mt-2 font-gabarito'>
+                  AI Engineer · 4× Hackathon Winner · ICPC Regionalist 2026 · WCE&apos;28
+                </p>
               </div>
 
               <div className='flex items-center gap-2'>
@@ -138,21 +134,22 @@ function HomePage() {
             </div>
           </div>
 
-          <ul className='list-none mt-6 gap-2.5 flex flex-col text-sm sm:text-base text-[var(--text-color)] leading-relaxed'>
-            <li>
-              Hi! I am <span className='font-instrument-serif italic text-lg text-[var(--head-color)]'>Anas Dharar</span>, a{' '}
-              <span className='font-mono bg-yellow-200/80 text-neutral-900 px-1.5 py-0.5 rounded-md font-semibold'>web developer</span>{' '}
-              &amp;&amp;{' '}
-              <span className='font-mono bg-green-200/80 text-neutral-900 px-1.5 py-0.5 rounded-md font-semibold'>competitive programmer</span>.
-              I ship <span className='border-b border-purple-400 font-serif'>full-stack products and freelance web apps</span> with clean, practical UI.
-            </li>
-            <li>
-              <span className='border-b border-purple-400'>4× hackathon winner, Lead at WCE MLSC, and former ML Research Intern at VJTI</span>—I learn by <span className='font-mono'>building</span> and iterating until it works.
-            </li>
-            <li>
-              Besides coding, I enjoy <span className='font-serif italic border-b border-[var(--border-color)]'>listening to music, teaching and playing chess</span>.
-            </li>
-          </ul>
+          <div className='mt-6 border border-[var(--border-color)] rounded-md p-5 bg-[var(--hover-bg)]/35'>
+            <ul className='list-disc pl-5 space-y-2.5 text-sm sm:text-base text-[var(--text-color)] leading-relaxed'>
+              <li>
+                I&apos;m an <span className='font-medium text-[var(--head-color)] border-b border-purple-400'>AI Engineer</span> and full-stack developer building whatever solves a real problem.
+              </li>
+              <li>
+                I like doing <a href='#hackathons' className='font-medium text-[var(--head-color)] border-b border-purple-400 hover:opacity-75 transition-opacity'>hackathons</a>. Participated in 10+ and <span className='font-medium text-[var(--head-color)] border-b border-purple-400'>won 4</span> (most recently Hacktoberfest at VTU Belagavi).
+              </li>
+              <li>
+                Active in <a href='#cp' className='font-medium text-[var(--head-color)] border-b border-purple-400 hover:opacity-75 transition-opacity'>competitive programming</a>: ICPC Regionalist 2026, Specialist on Codeforces, and Knight on LeetCode.
+              </li>
+              <li>
+                Pursuing B.Tech in IT at <span className='font-medium text-[var(--head-color)]'>Walchand College of Engineering, Sangli</span> (2024 - 2028).
+              </li>
+            </ul>
+          </div>
         </section>
 
         {/* Experience Section */}
@@ -188,7 +185,7 @@ function HomePage() {
             Hackathons
           </h2>
           <p className='text-[var(--subtext-color)] text-sm mb-8 text-center'>
-            4 wins — from solo 4-hour sprints to national finals.
+            4 wins across solo sprints and national finals.
           </p>
           <Hackathons />
         </section>
@@ -236,9 +233,10 @@ function HomePage() {
           <h2 className='text-[var(--head-color)] font-instrument-serif text-3xl mb-2 border-b-2 border-dashed border-purple-400'>
             Let&apos;s Connect
           </h2>
-          <p className='text-[var(--subtext-color)] text-sm mb-6 text-center'>
-            Feel free to reach out for collaborations or just a friendly chat.
+          <p className='text-[var(--subtext-color)] text-sm mb-5 text-center'>
+            Feel free to reach out for collaborations, freelance work, or just a friendly chat.
           </p>
+          <EmailCopy email='dhararanas94@gmail.com' />
           <div className='flex flex-wrap justify-center gap-3'>
             <SocialBox name='GitHub' image='github.png' link='https://github.com/AnasDharar' />
             <SocialBox name='LinkedIn' image='linkedin.png' link='https://linkedin.com/in/AnasDharar' />

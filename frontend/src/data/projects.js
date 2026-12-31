@@ -2,7 +2,7 @@ export const projects = [
   {
     slug: "manahaarogya",
     name: "ManahArogya",
-    category: "Hackathon",
+    categories: ["Hackathon", "AI", "Backend"],
     badge: "2nd Runner-Up · WCE Hackathon 2026",
     role: "Full-Stack & AI Developer",
     timeline: "March 2026 · VISION 2026",
@@ -68,8 +68,8 @@ export const projects = [
   {
     slug: "rehnedo",
     name: "RehneDo",
-    category: "Full-Stack",
-    badge: "Full-Stack Web App",
+    categories: ["Backend"],
+    badge: "Freelance · Full-Stack",
     role: "Full-Stack Developer",
     timeline: "2026",
     image: "/projects/rehnedo.png",
@@ -142,9 +142,99 @@ export const projects = [
     githubLink: null
   },
   {
+    slug: "broduction",
+    name: "The Broduction Team",
+    categories: ["Frontend"],
+    badge: "Freelance · Frontend",
+    role: "Frontend Developer",
+    timeline: "Freelance Project",
+    image: "/projects/broduction.png",
+    shortDescription:
+      "Frontend website for a videography agency, built with bold editorial typography and inline video previews that put their footage front and center.",
+    overview: [
+      "Designed and developed the frontend website for The Broduction Team, a videography agency that wanted its online presence to feel sharp, cinematic, and unmistakably different from template agency sites.",
+      "Every layout choice centered around how a videography team actually sells its work—letting motion and reel snippets grab attention immediately, keeping navigation stripped down to what matters, and guiding prospective clients straight to a conversation."
+    ],
+    techStack: [
+      { name: "React", image: "react" },
+      { name: "Tailwind CSS", image: "tailwind-css" },
+      { name: "JavaScript", image: "javascript" },
+      { name: "HTML", image: "html" },
+      { name: "CSS", image: "css" }
+    ],
+    cardTechCount: 4,
+    sections: [
+      {
+        title: "Built Around a Videography Agency's Needs",
+        type: "bullets",
+        items: [
+          {
+            label: "Footage-First Hero",
+            text: "Paired high-impact condensed display typography with inline video frames inside the headline so visitors experience the agency's visual style within the first second."
+          },
+          {
+            label: "Distraction-Free Showcase",
+            text: "Used a dark, minimal canvas that avoids competing with color grading or frame composition across documentary and commercial reels."
+          },
+          {
+            label: "Focused Client Flow",
+            text: "Kept navigation intentionally lean (Works, About, Let's Talk) so potential clients can scan past productions and reach out without friction."
+          }
+        ]
+      }
+    ],
+    liveDemoLink: "https://www.thebroductionteam.com/",
+    githubLink: null
+  },
+  {
+    slug: "walchand-imagine-cup-2027",
+    name: "Walchand Imagine Cup 2027",
+    categories: ["Frontend"],
+    badge: "Club Event · Frontend",
+    role: "Frontend Developer & Designer",
+    timeline: "WCE MLSC · 2027 Edition",
+    image: "/projects/walchand-imagine-cup.png",
+    shortDescription:
+      "Event landing page for WCE MLSC crafted around halftone, dither, and ASCII visuals—a minimal, modern break from generic AI-generated event sites.",
+    overview: [
+      "Built the official landing page for Walchand Imagine Cup 2027, an event hosted by the Microsoft Learn Students' Club (WCE MLSC) in collaboration with the Walchand Engineering & Innovation Council.",
+      "With so many event websites starting to look identical in the era of AI-generated templates, I deliberately steered the page toward a minimal, handcrafted aesthetic inspired by recent web design trends—anchored by halftone, dither, and ASCII visual textures."
+    ],
+    techStack: [
+      { name: "React", image: "react" },
+      { name: "Tailwind CSS", image: "tailwind-css" },
+      { name: "JavaScript", image: "javascript" },
+      { name: "HTML", image: "html" },
+      { name: "CSS", image: "css" }
+    ],
+    cardTechCount: 4,
+    sections: [
+      {
+        title: "Design Direction & Highlights",
+        type: "bullets",
+        items: [
+          {
+            label: "Halftone, Dither & ASCII Theme",
+            text: "Used pixelated dither patterns, halftone illustrations, and subtle gridlines to give the page tactile character instead of glossy gradients."
+          },
+          {
+            label: "Minimal & Intentional",
+            text: "Balanced the expressive artwork with generous whitespace, sharp cobalt-blue and orange accents, and crisp retro-inspired typography."
+          },
+          {
+            label: "Event Essentials",
+            text: "Structured clear entry points for About, Schedule, Tracks, Prizes, Incubation Partner visibility, direct registration, and brochure access."
+          }
+        ]
+      }
+    ],
+    liveDemoLink: "https://wic.wcemlsc.org/",
+    githubLink: null
+  },
+  {
     slug: "sg-bharat",
     name: "SG Bharat",
-    category: "Freelance",
+    categories: ["Frontend"],
     badge: "Freelance · Web & Product Strategy",
     role: "Frontend Developer & Digital Solutions Consultant",
     timeline: "Freelance Engagement",
@@ -211,99 +301,9 @@ export const projects = [
     githubLink: null
   },
   {
-    slug: "broduction",
-    name: "The Broduction Team",
-    category: "Freelance",
-    badge: "Freelance · Frontend",
-    role: "Frontend Developer",
-    timeline: "Freelance Project",
-    image: "/projects/broduction.png",
-    shortDescription:
-      "Frontend website for a videography agency, built with bold editorial typography and inline video previews that put their footage front and center.",
-    overview: [
-      "Designed and developed the frontend website for The Broduction Team, a videography agency that wanted its online presence to feel sharp, cinematic, and unmistakably different from template agency sites.",
-      "Every layout choice centered around how a videography team actually sells its work—letting motion and reel snippets grab attention immediately, keeping navigation stripped down to what matters, and guiding prospective clients straight to a conversation."
-    ],
-    techStack: [
-      { name: "React", image: "react" },
-      { name: "Tailwind CSS", image: "tailwind-css" },
-      { name: "JavaScript", image: "javascript" },
-      { name: "HTML", image: "html" },
-      { name: "CSS", image: "css" }
-    ],
-    cardTechCount: 4,
-    sections: [
-      {
-        title: "Built Around a Videography Agency's Needs",
-        type: "bullets",
-        items: [
-          {
-            label: "Footage-First Hero",
-            text: "Paired high-impact condensed display typography with inline video frames inside the headline so visitors experience the agency's visual style within the first second."
-          },
-          {
-            label: "Distraction-Free Showcase",
-            text: "Used a dark, minimal canvas that avoids competing with color grading or frame composition across documentary and commercial reels."
-          },
-          {
-            label: "Focused Client Flow",
-            text: "Kept navigation intentionally lean (Works, About, Let's Talk) so potential clients can scan past productions and reach out without friction."
-          }
-        ]
-      }
-    ],
-    liveDemoLink: "https://www.thebroductionteam.com/",
-    githubLink: null
-  },
-  {
-    slug: "walchand-imagine-cup-2027",
-    name: "Walchand Imagine Cup 2027",
-    category: "Club Event",
-    badge: "Club Event · Frontend",
-    role: "Frontend Developer & Designer",
-    timeline: "WCE MLSC · 2027 Edition",
-    image: "/projects/walchand-imagine-cup.png",
-    shortDescription:
-      "Event landing page for WCE MLSC crafted around halftone, dither, and ASCII visuals—a minimal, modern break from generic AI-generated event sites.",
-    overview: [
-      "Built the official landing page for Walchand Imagine Cup 2027, an event hosted by the Microsoft Learn Students' Club (WCE MLSC) in collaboration with the Walchand Engineering & Innovation Council.",
-      "With so many event websites starting to look identical in the era of AI-generated templates, I deliberately steered the page toward a minimal, handcrafted aesthetic inspired by recent web design trends—anchored by halftone, dither, and ASCII visual textures."
-    ],
-    techStack: [
-      { name: "React", image: "react" },
-      { name: "Tailwind CSS", image: "tailwind-css" },
-      { name: "JavaScript", image: "javascript" },
-      { name: "HTML", image: "html" },
-      { name: "CSS", image: "css" }
-    ],
-    cardTechCount: 4,
-    sections: [
-      {
-        title: "Design Direction & Highlights",
-        type: "bullets",
-        items: [
-          {
-            label: "Halftone, Dither & ASCII Theme",
-            text: "Used pixelated dither patterns, halftone illustrations, and subtle gridlines to give the page tactile character instead of glossy gradients."
-          },
-          {
-            label: "Minimal & Intentional",
-            text: "Balanced the expressive artwork with generous whitespace, sharp cobalt-blue and orange accents, and crisp retro-inspired typography."
-          },
-          {
-            label: "Event Essentials",
-            text: "Structured clear entry points for About, Schedule, Tracks, Prizes, Incubation Partner visibility, direct registration, and brochure access."
-          }
-        ]
-      }
-    ],
-    liveDemoLink: "https://wic.wcemlsc.org/",
-    githubLink: null
-  },
-  {
     slug: "firesolve",
     name: "FireSolve",
-    category: "Full-Stack",
+    categories: ["Backend"],
     badge: "Full-Stack Web App",
     role: "Full-Stack Developer",
     timeline: "Personal Project",
@@ -343,10 +343,10 @@ export const projects = [
   {
     slug: "low-signal",
     name: "Low Signal",
-    category: "Full-Stack",
-    badge: "AI · Full-Stack",
+    categories: ["Hackathon", "AI", "Backend"],
+    badge: "Hackathon · AI · Full-Stack",
     role: "Full-Stack Developer",
-    timeline: "Personal Project",
+    timeline: "Hackathon Project",
     image: "/projects/lowsignal.png",
     shortDescription:
       "An offline-first, multilingual AI learning platform designed for rural and low-connectivity regions.",
